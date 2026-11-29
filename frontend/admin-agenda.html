@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda geral | AgendaPro</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="admin-agenda.html" class="logo">AgendaPro</a>
+
+            <nav class="menu">
+                <a href="admin-agenda.html" class="menu-item ativo">Agenda</a>
+                <a href="servicos.html" class="menu-item">Serviços</a>
+                <a href="profissionais.html" class="menu-item">Profissionais</a>
+            </nav>
+
+            <div class="sidebar-usuario">
+                <span id="nome-admin">Administrador</span>
+                <button id="botao-sair" class="botao-sair" type="button">
+                    Sair
+                </button>
+            </div>
+        </aside>
+
+        <main class="conteudo-principal pagina-agenda-admin">
+            <header class="topbar">
+                <div>
+                    <p class="texto-suave">Administração</p>
+                    <h1>Agenda geral</h1>
+                </div>
+            </header>
+
+            <!-- Cards de resumo -->
+            <section class="resumo-agenda-admin">
+                <article class="card-resumo-agenda">
+                    <div class="resumo-icone icone-hoje">📅</div>
+                    <div>
+                        <p>Agendamentos de hoje</p>
+                        <strong id="total-hoje">0</strong>
+                    </div>
+                </article>
+
+                <article class="card-resumo-agenda">
+                    <div class="resumo-icone icone-proximos">🗓️</div>
+                    <div>
+                        <p>Próximos 7 dias</p>
+                        <strong id="total-proximos">0</strong>
+                    </div>
+                </article>
+
+                <article class="card-resumo-agenda">
+                    <div class="resumo-icone icone-cancelados">✕</div>
+                    <div>
+                        <p>Cancelados</p>
+                        <strong id="total-cancelados">0</strong>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Filtros -->
+            <section class="painel-agenda-admin">
+                <div class="agenda-admin-cabecalho">
+                    <div>
+                        <h2>Agendamentos</h2>
+                        <p class="texto-suave">
+                            Consulte e gerencie os horários dos clientes.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="filtros-agenda-admin">
+                    <div class="campo-filtro-agenda">
+                        <label for="filtro-data">Data</label>
+                        <input type="date" id="filtro-data">
+                    </div>
+
+                    <div class="campo-filtro-agenda">
+                        <label for="filtro-profissional">Profissional</label>
+                        <select id="filtro-profissional">
+                            <option value="">Todos os profissionais</option>
+                        </select>
+                    </div>
+
+                    <div class="campo-filtro-agenda">
+                        <label for="filtro-status">Status</label>
+                        <select id="filtro-status">
+                            <option value="">Todos os status</option>
+                            <option value="agendado">Agendado</option>
+                            <option value="concluido">Concluído</option>
+                            <option value="cancelado">Cancelado</option>
+                        </select>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="limpar-filtros"
+                        class="botao botao-secundario"
+                    >
+                        Limpar filtros
+                    </button>
+                </div>
+
+                <p id="contador-agendamentos" class="texto-suave"></p>
+
+                <!-- Tabela -->
+                <div class="tabela-agenda-container">
+                    <table class="tabela-agenda-admin">
+                        <thead>
+                            <tr>
+                                <th>Cliente</th>
+                                <th>Serviço</th>
+                                <th>Profissional</th>
+                                <th>Horário</th>
+                                <th>Status</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="corpo-tabela-agenda">
+                            <tr>
+                                <td colspan="6">Carregando agendamentos...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="agenda-vazia" class="mensagem-vazia" hidden>
+                    <h3>Nenhum agendamento encontrado</h3>
+                    <p>Não existem agendamentos para os filtros selecionados.</p>
+                </div>
+
+                <p
+                    id="mensagem-geral-agenda"
+                    class="mensagem-erro"
+                    role="alert"
+                    hidden
+                ></p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de confirmação de exclusão -->
+    <dialog id="modal-excluir-agendamento" class="modal-agenda-admin">
+        <div>
+            <h2>Excluir agendamento?</h2>
+
+            <p id="texto-excluir-agendamento">
+                Tem certeza de que deseja excluir este agendamento?
+            </p>
+
+            <p
+                id="erro-excluir-agendamento"
+                class="mensagem-erro"
+                role="alert"
+                hidden
+            ></p>
+
+            <div class="modal-agenda-acoes">
+                <button
+                    type="button"
+                    id="cancelar-exclusao-agenda"
+                    class="botao botao-secundario"
+                >
+                    Voltar
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmar-exclusao-agenda"
+                    class="botao botao-perigo"
+                >
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="js/admin-agenda.js"></script>
+</body>
+</html>

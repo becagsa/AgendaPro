@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F4B">
+    <title>AgendaPro | Acesso</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/acesso.js"></script>
+</head>
+
+<body class="pagina-acesso">
+
+    <main class="acesso-layout">
+
+        <!-- Painel azul de apresentação -->
+        <section class="painel-apresentacao">
+
+            <a href="index.html" class="logo">
+                <span class="logo-icone">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16 3V7M8 3V7M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M8 14H8.01M12 14H12.01M16 14H16.01M8 17H8.01M12 17H12.01" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>Agenda<span class="logo-destaque">Pro</span></span>
+            </a>
+
+            <div class="apresentacao-conteudo">
+                <span class="etiqueta">ORGANIZAÇÃO SEM COMPLICAÇÃO</span>
+
+                <h1>Seu tempo,<br>bem agendado.</h1>
+
+                <p class="apresentacao-descricao">
+                    Simplifique sua rotina e tenha seus compromissos
+                    sempre organizados em um só lugar.
+                </p>
+
+                <div class="beneficios">
+
+                    <div class="beneficio">
+                        <span class="beneficio-icone">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 7V12L15 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Agende em segundos</strong>
+                            <span>Encontre horários sem complicação.</span>
+                        </div>
+                    </div>
+
+                    <div class="beneficio">
+                        <span class="beneficio-icone">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M12 22S20 18 20 11V5L12 2L4 5V11C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M8 12L11 15L16 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Sem conflito de horário</strong>
+                            <span>Mais organização para todos.</span>
+                        </div>
+                    </div>
+
+                    <div class="beneficio">
+                        <span class="beneficio-icone">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M18 8A6 6 0 0 0 6 8C6 15 3 15 3 17H21C21 15 18 15 18 8Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                                <path d="M10 21H14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <strong>Lembre-se de tudo</strong>
+                            <span>Seus compromissos sempre à mão.</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="painel-rodape">
+                <span>© 2026 AgendaPro</span>
+                <span>Organize. Agende. Aproveite.</span>
+            </div>
+
+            <div class="decoracao decoracao-1"></div>
+            <div class="decoracao decoracao-2"></div>
+
+        </section>
+
+        <!-- Área de autenticação -->
+        <section class="area-autenticacao">
+
+            <div class="card-acesso">
+
+                <div class="mobile-logo">
+                    <span class="mobile-logo-icone">A</span>
+                    <strong>Agenda<span>Pro</span></strong>
+                </div>
+
+                <div class="cabecalho-card">
+                    <span class="subtitulo-card">BEM-VINDO AO AGENDAPRO</span>
+                    <h2>Acesse sua conta</h2>
+                    <p>Entre ou crie sua conta para continuar.</p>
+                </div>
+
+                <!-- Abas -->
+                <div class="abas" role="tablist" aria-label="Tipo de acesso">
+                    <button type="button" class="aba ativa"
+                        id="aba-entrar" role="tab"
+                        aria-selected="true" aria-controls="form-entrar">
+                        Entrar
+                    </button>
+
+                    <button type="button" class="aba"
+                        id="aba-cadastro" role="tab"
+                        aria-selected="false" aria-controls="form-cadastro">
+                        Criar conta
+                    </button>
+                </div>
+
+                <!-- Formulário de login -->
+                <form id="form-entrar" class="formulario"
+                    role="tabpanel" aria-labelledby="aba-entrar">
+
+                    <div class="campo">
+                        <label for="login-email">E-mail</label>
+                        <input type="email" id="login-email"
+                            name="email" placeholder="seuemail@exemplo.com"
+                            autocomplete="email" required>
+                        <small class="erro-campo" id="erro-login-email"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="login-senha">Senha</label>
+
+                        <div class="campo-senha">
+                            <input type="password" id="login-senha"
+                                name="senha" placeholder="Digite sua senha"
+                                autocomplete="current-password" required>
+
+                            <button type="button" class="botao-olho"
+                                data-toggle-password="login-senha"
+                                aria-label="Mostrar senha"
+                                aria-pressed="false">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M2 12S5.5 5 12 5S22 12 22 12S18.5 19 12 19S2 12 2 12Z" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <small class="erro-campo" id="erro-login-senha"></small>
+                    </div>
+
+                    <button type="submit" class="botao botao-primario" id="botao-login">
+                        <span class="texto-botao">Entrar na minha conta</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+
+                </form>
+
+                <!-- Formulário de cadastro -->
+                <form id="form-cadastro" class="formulario escondido"
+                    role="tabpanel" aria-labelledby="aba-cadastro" hidden>
+
+                    <div class="campo">
+                        <label for="cadastro-nome">Nome completo</label>
+                        <input type="text" id="cadastro-nome"
+                            name="nome" placeholder="Digite seu nome"
+                            autocomplete="name" maxlength="120" required>
+                        <small class="erro-campo" id="erro-cadastro-nome"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cadastro-email">E-mail</label>
+                        <input type="email" id="cadastro-email"
+                            name="email" placeholder="seuemail@exemplo.com"
+                            autocomplete="email" required>
+                        <small class="erro-campo" id="erro-cadastro-email"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cadastro-telefone">Telefone</label>
+                        <input type="tel" id="cadastro-telefone"
+                            name="telefone" placeholder="(00) 00000-0000"
+                            autocomplete="tel" maxlength="15"
+                            inputmode="numeric" required>
+                        <small class="erro-campo" id="erro-cadastro-telefone"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="cadastro-senha">Senha</label>
+
+                        <div class="campo-senha">
+                            <input type="password" id="cadastro-senha"
+                                name="senha" placeholder="Mínimo de 8 caracteres"
+                                autocomplete="new-password"
+                                minlength="8" required>
+
+                            <button type="button" class="botao-olho"
+                                data-toggle-password="cadastro-senha"
+                                aria-label="Mostrar senha"
+                                aria-pressed="false">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M2 12S5.5 5 12 5S22 12 22 12S18.5 19 12 19S2 12 2 12Z" stroke="currentColor" stroke-width="2"/>
+                                    <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="forca-senha" aria-live="polite">
+                            <div class="forca-barras">
+                                <span></span><span></span><span></span><span></span>
+                            </div>
+                            <span id="texto-forca">Digite uma senha</span>
+                        </div>
+
+                        <small class="erro-campo" id="erro-cadastro-senha"></small>
+                    </div>
+
+                    <button type="submit" class="botao botao-primario" id="botao-cadastro">
+                        <span class="texto-botao">Criar minha conta</span>
+                        <span class="spinner" aria-hidden="true"></span>
+                    </button>
+
+                </form>
+
+                <div class="seguranca">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M12 22S20 18 20 11V5L12 2L4 5V11C4 18 12 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                        <path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Seus dados estão protegidos.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <div id="toast-container" class="toast-container"
+        role="status" aria-live="polite" aria-atomic="true"></div>
+
+</body>
+</html>

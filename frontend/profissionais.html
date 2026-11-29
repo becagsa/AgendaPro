@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar profissionais | AgendaPro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="admin-agenda.html" class="logo">AgendaPro</a>
+
+            <nav class="menu">
+                <a href="admin-agenda.html" class="menu-item">Agenda</a>
+                <a href="servicos.html" class="menu-item">Serviços</a>
+                <a href="profissionais.html" class="menu-item ativo">Profissionais</a>
+            </nav>
+
+            <div class="sidebar-usuario">
+                <span id="nome-admin">Administrador</span>
+                <button id="botao-sair" class="botao-sair" type="button">Sair</button>
+            </div>
+        </aside>
+
+        <main class="conteudo-principal pagina-profissionais">
+            <header class="topbar">
+                <div>
+                    <p class="texto-suave">Administração</p>
+                    <h1>Gerenciar profissionais</h1>
+                </div>
+            </header>
+
+            <section class="profissionais-painel">
+                <div class="profissionais-cabecalho">
+                    <div>
+                        <h2>Equipe</h2>
+                        <p class="texto-suave">
+                            Gerencie os profissionais e os serviços oferecidos por cada um.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        id="botao-novo-profissional"
+                        class="botao botao-primario"
+                    >
+                        + Novo profissional
+                    </button>
+                </div>
+
+                <div class="profissionais-filtros">
+                    <label for="campo-busca-profissional">Buscar profissional</label>
+                    <input
+                        type="search"
+                        id="campo-busca-profissional"
+                        placeholder="Digite o nome ou especialidade..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <p id="contador-profissionais" class="texto-suave"></p>
+
+                <div id="lista-profissionais" class="grade-profissionais-admin">
+                    <p class="texto-suave">Carregando profissionais...</p>
+                </div>
+
+                <div id="mensagem-vazia-profissionais" class="mensagem-vazia" hidden>
+                    <h3>Nenhum profissional encontrado</h3>
+                    <p>Cadastre um profissional ou tente outra busca.</p>
+                </div>
+
+                <p
+                    id="mensagem-geral-profissionais"
+                    class="mensagem-erro"
+                    role="alert"
+                    hidden
+                ></p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de cadastro e edição -->
+    <dialog id="modal-profissional" class="modal-profissional">
+        <form id="formulario-profissional" novalidate>
+            <div class="modal-profissional-cabecalho">
+                <div>
+                    <h2 id="titulo-modal-profissional">Novo profissional</h2>
+                    <p class="texto-suave">Preencha os dados do profissional.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="fechar-modal-profissional"
+                    class="botao-fechar"
+                    aria-label="Fechar"
+                >×</button>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="nome-profissional">Nome completo</label>
+                <input
+                    type="text"
+                    id="nome-profissional"
+                    maxlength="100"
+                    placeholder="Ex.: Ana Silva"
+                    required
+                >
+                <small id="erro-nome-profissional" class="erro-campo"></small>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="especialidade-profissional">Especialidade</label>
+                <input
+                    type="text"
+                    id="especialidade-profissional"
+                    maxlength="100"
+                    placeholder="Ex.: Cabeleireira"
+                    required
+                >
+                <small id="erro-especialidade-profissional" class="erro-campo"></small>
+            </div>
+
+            <div class="campo-formulario">
+                <span class="titulo-servicos-checkbox">Serviços realizados</span>
+                <p class="texto-suave ajuda-servicos">
+                    Selecione todos os serviços que este profissional realiza.
+                </p>
+
+                <div id="selecao-servicos-profissional" class="lista-checkbox-servicos">
+                    <p class="texto-suave">Carregando serviços...</p>
+                </div>
+
+                <small id="erro-servicos-profissional" class="erro-campo"></small>
+            </div>
+
+            <label class="opcao-ativo-modal">
+                <input type="checkbox" id="profissional-ativo" checked>
+                <span>
+                    <strong>Profissional ativo</strong>
+                    <small>Profissionais inativos não devem ser oferecidos para agendamento.</small>
+                </span>
+            </label>
+
+            <p
+                id="erro-formulario-profissional"
+                class="mensagem-erro"
+                role="alert"
+                hidden
+            ></p>
+
+            <div class="modal-profissional-acoes">
+                <button
+                    type="button"
+                    id="cancelar-modal-profissional"
+                    class="botao botao-secundario"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    id="salvar-profissional"
+                    class="botao botao-primario"
+                >
+                    Salvar profissional
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal de confirmação de exclusão -->
+    <dialog id="modal-excluir-profissional" class="modal-profissional modal-confirmacao">
+        <div>
+            <h2>Excluir profissional?</h2>
+            <p id="texto-confirmar-exclusao-profissional">
+                Tem certeza de que deseja excluir este profissional?
+            </p>
+
+            <p id="erro-excluir-profissional" class="mensagem-erro" role="alert" hidden></p>
+
+            <div class="modal-profissional-acoes">
+                <button
+                    type="button"
+                    id="cancelar-exclusao-profissional"
+                    class="botao botao-secundario"
+                >
+                    Voltar
+                </button>
+
+                <button
+                    type="button"
+                    id="confirmar-exclusao-profissional"
+                    class="botao botao-perigo"
+                >
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="js/profissionais.js"></script>
+</body>
+</html>

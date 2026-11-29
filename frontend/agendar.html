@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B1F4B">
+
+    <title>Novo agendamento | AgendaPro</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/agendar.js"></script>
+</head>
+
+<body class="pagina-agendar">
+
+    <div class="layout-cliente">
+
+        <!-- Menu lateral -->
+        <aside class="menu-lateral">
+
+            <a href="painel.html" class="marca-menu">
+                <span class="marca-icone">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16 3V7M8 3V7M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </span>
+                <span>Agenda<span>Pro</span></span>
+            </a>
+
+            <nav class="navegacao-cliente" aria-label="Menu principal">
+
+                <a href="painel.html" class="item-menu">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="17" rx="3" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16 2V6M8 2V6M3 10H21" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    Meus agendamentos
+                </a>
+
+                <a href="agendar.html" class="item-menu selecionado" aria-current="page">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 8V16M8 12H16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    Novo agendamento
+                </a>
+
+            </nav>
+
+            <div class="menu-usuario">
+                <div class="avatar-usuario" id="avatar-usuario">U</div>
+                <div class="dados-usuario">
+                    <strong id="menu-nome">Carregando...</strong>
+                    <span>Cliente</span>
+                </div>
+            </div>
+
+            <button type="button" class="botao-sair" id="botao-sair">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M10 17L15 12L10 7M15 12H3M12 3H19C20.1 3 21 3.9 21 5V19C21 20.1 20.1 21 19 21H12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                Sair da conta
+            </button>
+
+        </aside>
+
+        <!-- Conteúdo principal -->
+        <main class="conteudo-cliente">
+
+            <header class="topo-painel">
+                <div>
+                    <span class="topo-legenda">ÁREA DO CLIENTE</span>
+                    <h1>Novo agendamento</h1>
+                    <p>Reserve seu próximo horário em poucos passos.</p>
+                </div>
+
+                <a href="painel.html" class="voltar-painel">
+                    ← Meus agendamentos
+                </a>
+            </header>
+
+            <section class="conteudo-principal agendamento-conteudo">
+
+                <div class="titulo-assistente">
+                    <div>
+                        <h2>Vamos agendar? ✨</h2>
+                        <p>Siga as etapas para reservar seu horário.</p>
+                    </div>
+                </div>
+
+                <!-- Barra de progresso -->
+                <section class="progresso-container" aria-label="Progresso do agendamento">
+
+                    <div class="progresso-etapas">
+
+                        <div class="etapa-progresso ativa" data-etapa="1">
+                            <span class="numero-etapa">1</span>
+                            <span class="nome-etapa">Serviço</span>
+                        </div>
+
+                        <div class="linha-progresso"></div>
+
+                        <div class="etapa-progresso" data-etapa="2">
+                            <span class="numero-etapa">2</span>
+                            <span class="nome-etapa">Profissional</span>
+                        </div>
+
+                        <div class="linha-progresso"></div>
+
+                        <div class="etapa-progresso" data-etapa="3">
+                            <span class="numero-etapa">3</span>
+                            <span class="nome-etapa">Data e hora</span>
+                        </div>
+
+                        <div class="linha-progresso"></div>
+
+                        <div class="etapa-progresso" data-etapa="4">
+                            <span class="numero-etapa">4</span>
+                            <span class="nome-etapa">Confirmação</span>
+                        </div>
+
+                    </div>
+
+                    <div class="barra-progresso">
+                        <div id="barra-progresso-preenchida"></div>
+                    </div>
+
+                </section>
+
+                <!-- Mensagem de erro geral -->
+                <div id="mensagem-geral" class="mensagem-geral"
+                    role="alert" hidden></div>
+
+                <!-- Etapas -->
+                <section class="assistente-card">
+
+                    <!-- ETAPA 1 -->
+                    <div class="conteudo-etapa" id="etapa-1">
+
+                        <div class="cabecalho-etapa">
+                            <span class="etiqueta-etapa">ETAPA 01</span>
+                            <h2>O que você deseja agendar?</h2>
+                            <p>Escolha um dos serviços disponíveis.</p>
+                        </div>
+
+                        <div id="lista-servicos" class="grade-servicos">
+                            <div class="skeleton skeleton-servico"></div>
+                            <div class="skeleton skeleton-servico"></div>
+                            <div class="skeleton skeleton-servico"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- ETAPA 2 -->
+                    <div class="conteudo-etapa" id="etapa-2" hidden>
+
+                        <div class="cabecalho-etapa">
+                            <span class="etiqueta-etapa">ETAPA 02</span>
+                            <h2>Escolha seu profissional</h2>
+                            <p>Estes profissionais realizam o serviço escolhido.</p>
+                        </div>
+
+                        <div id="lista-profissionais" class="grade-profissionais">
+                            <div class="skeleton skeleton-profissional"></div>
+                            <div class="skeleton skeleton-profissional"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- ETAPA 3 -->
+                    <div class="conteudo-etapa" id="etapa-3" hidden>
+
+                        <div class="cabecalho-etapa">
+                            <span class="etiqueta-etapa">ETAPA 03</span>
+                            <h2>Quando deseja ser atendido?</h2>
+                            <p>Selecione uma data e depois um horário disponível.</p>
+                        </div>
+
+                        <div class="selecao-data-hora">
+
+                            <div class="bloco-calendario">
+                                <div class="titulo-calendario">
+                                    <div>
+                                        <h3>Escolha a data</h3>
+                                        <p>Disponibilidade dos próximos 30 dias</p>
+                                    </div>
+
+                                    <span class="icone-calendario">▦</span>
+                                </div>
+
+                                <div class="calendario-semana" aria-hidden="true">
+                                    <span>Dom</span>
+                                    <span>Seg</span>
+                                    <span>Ter</span>
+                                    <span>Qua</span>
+                                    <span>Qui</span>
+                                    <span>Sex</span>
+                                    <span>Sáb</span>
+                                </div>
+
+                                <div id="calendario" class="grade-calendario"
+                                    aria-label="Calendário de datas disponíveis">
+                                </div>
+
+                            </div>
+
+                            <div class="bloco-horarios">
+
+                                <div class="titulo-horarios">
+                                    <h3>Horários disponíveis</h3>
+                                    <p id="data-horarios">Selecione uma data primeiro.</p>
+                                </div>
+
+                                <div id="lista-horarios" class="grade-horarios">
+                                    <div class="horarios-inicial">
+                                        <span>◷</span>
+                                        <p>Os horários aparecerão aqui após escolher uma data.</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- ETAPA 4 -->
+                    <div class="conteudo-etapa" id="etapa-4" hidden>
+
+                        <div class="cabecalho-etapa">
+                            <span class="etiqueta-etapa">ETAPA 04</span>
+                            <h2>Confira seu agendamento</h2>
+                            <p>Verifique se todas as informações estão corretas.</p>
+                        </div>
+
+                        <div class="resumo-agendamento">
+
+                            <div class="resumo-cabecalho">
+                                <div class="resumo-icone">
+                                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <rect x="3" y="5" width="18" height="16" rx="3" stroke="currentColor" stroke-width="2"/>
+                                        <path d="M16 3V7M8 3V7M3 10H21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </div>
+
+                                <div>
+                                    <span>SEU RESUMO</span>
+                                    <h3>Detalhes do compromisso</h3>
+                                </div>
+                            </div>
+
+                            <div id="dados-resumo" class="dados-resumo"></div>
+
+                            <div class="campo-observacao">
+                                <label for="observacao">Observações (opcional)</label>
+                                <textarea id="observacao"
+                                    maxlength="500"
+                                    rows="3"
+                                    placeholder="Alguma informação importante para o profissional?"></textarea>
+                                <small>Máximo de 500 caracteres.</small>
+                            </div>
+
+                        </div>
+
+                        <div class="aviso-confirmacao">
+                            <span>✓</span>
+                            <p>Ao confirmar, seu horário será solicitado e registrado na agenda.</p>
+                        </div>
+
+                    </div>
+
+                    <!-- TELA DE SUCESSO -->
+                    <div id="tela-sucesso" class="tela-sucesso" hidden>
+
+                        <div class="sucesso-icone">
+                            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M5 12L10 17L20 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <span class="etiqueta-etapa">TUDO CERTO!</span>
+
+                        <h2>Agendamento confirmado!</h2>
+
+                        <p>
+                            Seu horário foi reservado com sucesso.
+                            Agora é só se preparar para o atendimento!
+                        </p>
+
+                        <div id="resumo-sucesso" class="resumo-sucesso"></div>
+
+                        <div class="acoes-sucesso">
+                            <a href="painel.html" class="botao botao-primario">
+                                Ver meus agendamentos
+                            </a>
+
+                            <a href="agendar.html" class="botao botao-secundario">
+                                Fazer outro agendamento
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <!-- Navegação -->
+                    <div id="navegacao-etapas" class="navegacao-etapas">
+
+                        <button type="button" id="botao-voltar"
+                            class="botao botao-secundario" disabled>
+                            ← Voltar
+                        </button>
+
+                        <button type="button" id="botao-avancar"
+                            class="botao botao-primario" disabled>
+                            Continuar →
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <footer class="rodape-painel">
+                    © 2026 AgendaPro. Seu tempo, bem agendado.
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div id="toast-container" class="toast-container"
+        role="status" aria-live="polite"></div>
+
+</body>
+</html>

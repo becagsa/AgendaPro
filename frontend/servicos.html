@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciar serviços | AgendaPro</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <a href="admin-agenda.html" class="logo">AgendaPro</a>
+
+            <nav class="menu">
+                <a href="admin-agenda.html" class="menu-item">Agenda</a>
+                <a href="servicos.html" class="menu-item ativo">Serviços</a>
+                <a href="profissionais.html" class="menu-item">Profissionais</a>
+            </nav>
+
+            <div class="sidebar-usuario">
+                <span id="nome-admin">Administrador</span>
+                <button id="botao-sair" class="botao-sair" type="button">Sair</button>
+            </div>
+        </aside>
+
+        <main class="conteudo-principal pagina-servicos">
+            <header class="topbar">
+                <div>
+                    <p class="texto-suave">Administração</p>
+                    <h1>Gerenciar serviços</h1>
+                </div>
+            </header>
+
+            <section class="servicos-painel">
+                <div class="servicos-cabecalho">
+                    <div>
+                        <h2>Serviços cadastrados</h2>
+                        <p class="texto-suave">Cadastre e organize os serviços oferecidos.</p>
+                    </div>
+
+                    <button type="button" id="botao-novo-servico" class="botao botao-primario">
+                        + Novo serviço
+                    </button>
+                </div>
+
+                <div class="servicos-filtros">
+                    <label for="campo-busca-servico">Buscar serviço</label>
+                    <input
+                        type="search"
+                        id="campo-busca-servico"
+                        placeholder="Digite o nome do serviço..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <p id="contador-servicos" class="texto-suave"></p>
+
+                <div class="tabela-container">
+                    <table class="tabela-servicos">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Duração</th>
+                                <th>Preço</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="corpo-tabela-servicos">
+                            <tr>
+                                <td colspan="4">Carregando serviços...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="mensagem-vazia-servicos" class="mensagem-vazia" hidden>
+                    <h3>Nenhum serviço encontrado</h3>
+                    <p>Cadastre um novo serviço ou tente outra busca.</p>
+                </div>
+
+                <p id="mensagem-geral-servicos" class="mensagem-erro" role="alert" hidden></p>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal de cadastro e edição -->
+    <dialog id="modal-servico" class="modal-servico">
+        <form id="formulario-servico" novalidate>
+            <div class="modal-servico-cabecalho">
+                <div>
+                    <h2 id="titulo-modal-servico">Novo serviço</h2>
+                    <p class="texto-suave">Preencha os dados abaixo.</p>
+                </div>
+                <button type="button" id="fechar-modal-servico" class="botao-fechar" aria-label="Fechar">×</button>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="nome-servico">Nome do serviço</label>
+                <input
+                    type="text"
+                    id="nome-servico"
+                    maxlength="100"
+                    placeholder="Ex.: Corte de cabelo"
+                    required
+                >
+                <small class="erro-campo" id="erro-nome-servico"></small>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="duracao-servico">Duração (em minutos)</label>
+                <input
+                    type="number"
+                    id="duracao-servico"
+                    min="1"
+                    max="1440"
+                    step="1"
+                    placeholder="Ex.: 30"
+                    required
+                >
+                <small class="erro-campo" id="erro-duracao-servico"></small>
+            </div>
+
+            <div class="campo-formulario">
+                <label for="preco-servico">Preço (R$)</label>
+                <input
+                    type="number"
+                    id="preco-servico"
+                    min="0.01"
+                    step="0.01"
+                    placeholder="Ex.: 50,00"
+                    required
+                >
+                <small class="erro-campo" id="erro-preco-servico"></small>
+            </div>
+
+            <p id="erro-formulario-servico" class="mensagem-erro" role="alert" hidden></p>
+
+            <div class="modal-servico-acoes">
+                <button type="button" id="cancelar-modal-servico" class="botao botao-secundario">
+                    Cancelar
+                </button>
+                <button type="submit" id="salvar-servico" class="botao botao-primario">
+                    Salvar serviço
+                </button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Modal de confirmação de exclusão -->
+    <dialog id="modal-excluir-servico" class="modal-servico modal-confirmacao">
+        <div>
+            <h2>Excluir serviço?</h2>
+            <p id="texto-confirmar-exclusao">
+                Tem certeza de que deseja excluir este serviço?
+            </p>
+            <p id="erro-excluir-servico" class="mensagem-erro" role="alert" hidden></p>
+
+            <div class="modal-servico-acoes">
+                <button type="button" id="cancelar-exclusao" class="botao botao-secundario">
+                    Voltar
+                </button>
+                <button type="button" id="confirmar-exclusao" class="botao botao-perigo">
+                    Excluir
+                </button>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script type="module" src="js/servicos.js"></script>
+</body>
+</html>
